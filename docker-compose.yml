@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  chatgpt-proxy:
+    build: .
+    container_name: chatgpt-web-proxy
+    ports:
+      - "6080:6080"   # noVNC Web界面
+      - "5900:5900"   # VNC直接连接（可选）
+    volumes:
+      - ./data/chrome-profile:/home/chrome/.config/google-chrome  # 持久化Chrome配置（登录状态）
+      - ./data/downloads:/home/chrome/Downloads  # 下载目录
+    environment:
+      - VNC_PASSWORD=${VNC_PASSWORD:-chatgpt123}
+      - SCREEN_WIDTH=1920
+      - SCREEN_HEIGHT=1080
+      - SCREEN_DEPTH=24
+    restart: unless-stopped
+    shm_size: '2gb'  # Chrome需要较大的共享内存

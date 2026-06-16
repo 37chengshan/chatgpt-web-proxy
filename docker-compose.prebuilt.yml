@@ -1,0 +1,22 @@
+# 使用预构建镜像的配置（推荐）
+# 无需在服务器上构建，直接拉取镜像
+
+version: '3.8'
+
+services:
+  chatgpt-proxy:
+    image: ghcr.io/yourusername/chatgpt-web-proxy:latest  # 替换为你的GitHub用户名
+    container_name: chatgpt-web-proxy
+    ports:
+      - "6080:6080"   # noVNC Web界面
+      - "5900:5900"   # VNC直接连接（可选）
+    volumes:
+      - ./data/chrome-profile:/home/chrome/.config/google-chrome  # 持久化Chrome配置
+      - ./data/downloads:/home/chrome/Downloads  # 下载目录
+    environment:
+      - VNC_PASSWORD=${VNC_PASSWORD:-chatgpt123}
+      - SCREEN_WIDTH=1920
+      - SCREEN_HEIGHT=1080
+      - SCREEN_DEPTH=24
+    restart: unless-stopped
+    shm_size: '2gb'
